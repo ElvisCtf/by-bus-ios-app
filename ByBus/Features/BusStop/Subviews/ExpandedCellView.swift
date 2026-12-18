@@ -7,8 +7,6 @@
 
 import UIKit
 import SnapKit
-import RxSwift
-import RxCocoa
 
 final class ExpandedCellView: UITableViewCell {
     static let reuseID = "ExpandedCellView"
@@ -19,9 +17,6 @@ final class ExpandedCellView: UITableViewCell {
     
     private var busStop: BusStop?
     var onSelect: ((Bool, BusStop) -> Void)?
-    
-    private let disposeBag = DisposeBag()
-    
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -61,13 +56,13 @@ final class ExpandedCellView: UITableViewCell {
     }
     
     private func setBinding() {
-        bookmarkBtn.rx.tap.asSignal().emit(onNext: { [weak self] in
+        bookmarkBtn.addAction(UIAction { [weak self] _ in
             guard let self else { return }
             self.bookmarkBtn.isSelected.toggle()
-            if let busStop {
+            if let busStop = self.busStop {
                 self.onSelect?(self.bookmarkBtn.isSelected, busStop)
             }
-        }).disposed(by: disposeBag)
+        }, for: .touchUpInside)
     }
     
     func setText(with busStop: BusStop) {

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import RxSwift
 
 protocol APIServiceProtocol: AnyObject {
     func getRoutes() async -> Result<RoutesResponseDto, Error>
@@ -16,8 +15,6 @@ protocol APIServiceProtocol: AnyObject {
 }
 
 final class APIService: APIServiceProtocol {
-    private let disposeBag = DisposeBag()
-    
     func getRoutes() async -> Result<RoutesResponseDto, Error> {
         let request = APIRequest().make(with: Endpoints.routes)
         return await NetworkManager.shared.asyncSend(with: request, as: RoutesResponseDto.self)

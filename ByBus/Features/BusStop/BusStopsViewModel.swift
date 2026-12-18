@@ -5,15 +5,11 @@
 //  Created by Elvis Cheng on 7/3/2025.
 //
 
-import RxSwift
-import RxCocoa
 import Foundation
 import MapKit
 
+@MainActor
 final class BusStopsViewModel {
-    let reloadDataRelay = PublishRelay<Void>()
-    let reloadRowRelay = PublishRelay<IndexPath>()
-    
     var direction: Direction = .outbound
     var route: Route
     var busStops = [BusStop]()
@@ -21,8 +17,6 @@ final class BusStopsViewModel {
     
     private let apiService: APIServiceProtocol
     private let dbService: DatabaseServiceProtocol
-    
-    private let disposeBag = DisposeBag()
     
     init(apiService: APIServiceProtocol = APIService(), dbService: DatabaseServiceProtocol = DatabaseService.shared, with route: Route) {
         self.apiService = apiService
@@ -39,16 +33,20 @@ final class BusStopsViewModel {
 
 // MARK: - API
 extension BusStopsViewModel {
-    func getBusStops(no: String) async {
+    @discardableResult
+    func getBusStops(no: String) async -> Bool {
         busStops = []
         switch await apiService.getRouteStops(no: no, direction: direction.value) {
         case .success(let data):
+            guard !Task.isCancelled else { return false }
             let routeStops = data.routeStops ?? []
-            self.busStops = await getBusStopDetails(with: routeStops, routeNo: no)
-            self.coordinates = getCoordinates(of: self.busStops)
-            self.reloadDataRelay.accept(())
+            let fetchedStops = await getBusStopDetails(with: routeStops, routeNo: no)
+            guard !Task.isCancelled else { return false }
+            self.busStops = fetchedStops
+            self.coordinates = getCoordinates(of: fetchedStops)
+            return true
         case .failure(_):
-            ()
+            return false
         }
     }
     
@@ -93,16 +91,16 @@ extension BusStopsViewModel {
         return result
     }
     
-    func getEta(index: Int, stopID: String, routeNo: String) async {
+    @discardableResult
+    func getEta(index: Int, stopID: String, routeNo: String) async -> Bool {
         let result = await apiService.getEta(stopID: stopID, routeNo: routeNo)
         switch result {
         case .success(let data):
-            if let etas = data.etas {
-                self.busStops[index].etas = etas.map { $0.time?.hhmm() ?? "" }
-                self.reloadRowRelay.accept(IndexPath(row: index, section: 0))
-            }
+            guard let etas = data.etas, self.busStops.indices.contains(index) else { return false }
+            self.busStops[index].etas = etas.map { $0.time?.hhmm() ?? "" }
+            return true
         case .failure(_):
-            ()
+            return false
         }
     }
 }

@@ -7,7 +7,6 @@
 
 import UIKit
 import SnapKit
-import RxSwift
 
 final class BusStopCellView: UITableViewCell {
     static let reuseID = "BusStopCellView"
@@ -19,7 +18,6 @@ final class BusStopCellView: UITableViewCell {
     private let nameLbl = UILabel.plain(id: UI.busStopNameLbl.id, lines: 1, weight: .regular, size: 17, color: .label)
     private let separator = UIView.plain(bgColor: .separator)
     private let etaView = EtaView()
-    private let disposeBag = DisposeBag()
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -64,13 +62,13 @@ final class BusStopCellView: UITableViewCell {
     }
     
     private func setBinding() {
-        etaView.bookmarkBtn.rx.tap.asSignal().emit(onNext: { [weak self] in
+        etaView.bookmarkBtn.addAction(UIAction { [weak self] _ in
             guard let self else { return }
             self.etaView.bookmarkBtn.isSelected.toggle()
-            if let busStop {
+            if let busStop = self.busStop {
                 self.onSelect?(busStop)
             }
-        }).disposed(by: disposeBag)
+        }, for: .touchUpInside)
     }
     
     func setText(with busStop: BusStop) {

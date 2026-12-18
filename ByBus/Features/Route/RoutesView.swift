@@ -7,12 +7,10 @@
 
 import UIKit
 import SnapKit
-import RxSwift
 
 final class RoutesView: UIView {
     static let name = "Routes"
     private let viewModel: RoutesViewModel
-    private let disposeBag = DisposeBag()
     
     private lazy var tableView: UITableView = {
         var tv = UITableView.plain(id: "\(Self.name)_table", backgroundColor: .systemGroupedBackground)
@@ -40,7 +38,6 @@ final class RoutesView: UIView {
         super.init(frame: .zero)
         setUI()
         setLayout()
-        setBinding()
     }
     
     private func setUI() {
@@ -53,15 +50,6 @@ final class RoutesView: UIView {
         tableView.snp.makeConstraints {
             $0.edges.equalTo(safeAreaLayoutGuide)
         }
-    }
-    
-    private func setBinding() {
-        viewModel.reloadDataRelay.asSignal()
-            .emit(onNext: { [weak self] in
-                guard let self else { return }
-                self.tableView.reloadData()
-            })
-            .disposed(by: disposeBag)
     }
     
     required init?(coder: NSCoder) {
@@ -99,6 +87,7 @@ extension RoutesView: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         if let searchingText = searchController.searchBar.text {
             viewModel.filterRoutes(by: searchingText, isSearchBarActive: searchController.isActive)
+            tableView.reloadData()
         }
     }
 }

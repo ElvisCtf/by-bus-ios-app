@@ -5,14 +5,13 @@
 //  Created by Elvis Cheng on 11/2/2025.
 //
 
-import RxSwift
-import RxCocoa
+import Foundation
 
+@MainActor
 final class RoutesViewModel {
     private var routes: [Route]
     private let apiService: APIServiceProtocol
     
-    let reloadDataRelay = PublishRelay<Void>()
     var displayRoutes = [Route]()
     
     
@@ -33,20 +32,21 @@ final class RoutesViewModel {
                 return false
             }
         }
-        self.reloadDataRelay.accept(())
     }
     
-    func getRoutes() async {
+    @discardableResult
+    func getRoutes() async -> Bool {
         let result = await apiService.getRoutes()
         switch result {
         case .success(let data):
             if let fetchedRoutes = data.routes {
                 self.routes = fetchedRoutes
                 self.displayRoutes = fetchedRoutes
-                self.reloadDataRelay.accept(())
+                return true
             }
+            return false
         case .failure(_):
-            ()
+            return false
         }
     }
 }

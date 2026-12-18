@@ -5,14 +5,10 @@
 //  Created by Elvis Cheng on 17/3/2025.
 //
 
-import RxSwift
-import RxCocoa
 import Foundation
 
+@MainActor
 final class BookmarksViewModel {
-    let reloadDataRelay = PublishRelay<Void>()
-    let reloadRowRelay = PublishRelay<IndexPath>()
-    
     var bookmarks = [BusStopBookmark]() {
         didSet {
             etas = Array(repeating: "", count: bookmarks.count)
@@ -30,15 +26,15 @@ final class BookmarksViewModel {
         self.dbService = dbService
     }
     
-    func getBookmarks() async {
+    @discardableResult
+    func getBookmarks() async -> Bool {
         let result = await dbService.getBusStopBookmarks()
-        switch  result {
+        switch result {
         case .success(let bookmarks):
             self.bookmarks = bookmarks
-            self.reloadDataRelay.accept(())
-            
+            return true
         case .failure(_):
-            ()
+            return false
         }
     }
     
@@ -49,17 +45,17 @@ final class BookmarksViewModel {
         bookmarks.remove(at: index)
     }
     
-    func getEta(index: Int, stopID: String, routeNo: String) async {
+    @discardableResult
+    func getEta(index: Int, stopID: String, routeNo: String) async -> Bool {
         let result = await apiService.getEta(stopID: stopID, routeNo: routeNo)
         switch result {
         case .success(let data):
-            if let etas = data.etas {
-                let formattedEtas = etas.map { $0.time?.hhmm() ?? "" }
-                self.etas[index] = "\(formattedEtas.joined(separator: "\n\n"))"
-                self.reloadRowRelay.accept(IndexPath(row: index, section: 0))
-            }
+            guard let etas = data.etas, self.etas.indices.contains(index) else { return false }
+            let formattedEtas = etas.map { $0.time?.hhmm() ?? "" }
+            self.etas[index] = "\(formattedEtas.joined(separator: "\n\n"))"
+            return true
         case .failure(_):
-            ()
+            return false
         }
     }
 }

@@ -7,13 +7,11 @@
 
 import UIKit
 import SnapKit
-import RxSwift
 
 final class BookmarksView: UIView {
     static let name = "BookmarkView"
     private let viewModel: BookmarksViewModel
     private weak var viewController: UIViewController?
-    private let disposeBag = DisposeBag()
     
     private lazy var editBtn = UIBarButtonItem(title: String(localized: "edit"), style: .plain, target: self, action: #selector(editBookmark))
     
@@ -32,7 +30,6 @@ final class BookmarksView: UIView {
         super.init(frame: .zero)
         setUI()
         setLayout()
-        setBinding()
     }
     
     private func setUI() {
@@ -52,19 +49,8 @@ final class BookmarksView: UIView {
         }
     }
     
-    private func setBinding() {
-        viewModel.reloadDataRelay.asSignal()
-            .emit(onNext: { [weak self] in
-                guard let self else { return }
-                self.tableView.reloadData()
-            })
-            .disposed(by: disposeBag)
-        
-        viewModel.reloadRowRelay.asSignal()
-            .emit(onNext: { [weak self] indexPath in
-                guard let self else { return }
-                self.tableView.reloadRows(at: [indexPath], with: .automatic)
-        }).disposed(by: disposeBag)
+    func reloadData() {
+        tableView.reloadData()
     }
     
     required init?(coder: NSCoder) {
@@ -96,7 +82,10 @@ extension BookmarksView: UITableViewDelegate, UITableViewDataSource {
         let bookmark = viewModel.bookmarks[row]
         if viewModel.isExpanded[indexPath.row] {
             Task {
-                await viewModel.getEta(index: indexPath.row, stopID: bookmark.stopID, routeNo: bookmark.routeNo)
+                let updated = await viewModel.getEta(index: indexPath.row, stopID: bookmark.stopID, routeNo: bookmark.routeNo)
+                if updated, indexPath.row < viewModel.bookmarks.count {
+                    tableView.reloadRows(at: [indexPath], with: .automatic)
+                }
             }
         } else {
             tableView.reloadRows(at: [indexPath], with: .automatic)

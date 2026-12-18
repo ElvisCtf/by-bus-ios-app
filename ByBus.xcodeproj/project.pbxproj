@@ -7,9 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		FC6CF9992D55F04100FC23DF /* RxBlocking in Frameworks */ = {isa = PBXBuildFile; productRef = FC6CF9982D55F04100FC23DF /* RxBlocking */; };
-		FC6CF99B2D55F04100FC23DF /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = FC6CF99A2D55F04100FC23DF /* RxCocoa */; };
-		FC6CF99D2D55F04100FC23DF /* RxRelay in Frameworks */ = {isa = PBXBuildFile; productRef = FC6CF99C2D55F04100FC23DF /* RxRelay */; };
 		FCA7A4A12CF5CAB50028858E /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = FCA7A4A02CF5CAB50028858E /* SnapKit */; };
 /* End PBXBuildFile section */
 
@@ -57,10 +54,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FC6CF99B2D55F04100FC23DF /* RxCocoa in Frameworks */,
 				FCA7A4A12CF5CAB50028858E /* SnapKit in Frameworks */,
-				FC6CF99D2D55F04100FC23DF /* RxRelay in Frameworks */,
-				FC6CF9992D55F04100FC23DF /* RxBlocking in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -122,9 +116,6 @@
 			name = ByBus;
 			packageProductDependencies = (
 				FCA7A4A02CF5CAB50028858E /* SnapKit */,
-				FC6CF9982D55F04100FC23DF /* RxBlocking */,
-				FC6CF99A2D55F04100FC23DF /* RxCocoa */,
-				FC6CF99C2D55F04100FC23DF /* RxRelay */,
 			);
 			productName = ByBus;
 			productReference = FCA7A45B2CF5B2080028858E /* ByBus.app */;
@@ -208,7 +199,6 @@
 			mainGroup = FCA7A4522CF5B2080028858E;
 			packageReferences = (
 				FCA7A49F2CF5CAB50028858E /* XCRemoteSwiftPackageReference "SnapKit" */,
-				FC6CF9972D55F04100FC23DF /* XCRemoteSwiftPackageReference "RxSwift" */,
 			);
 			productRefGroup = FCA7A45C2CF5B2080028858E /* Products */;
 			projectDirPath = "";
@@ -572,14 +562,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		FC6CF9972D55F04100FC23DF /* XCRemoteSwiftPackageReference "RxSwift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 6.8.0;
-			};
-		};
 		FCA7A49F2CF5CAB50028858E /* XCRemoteSwiftPackageReference "SnapKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
@@ -591,21 +573,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		FC6CF9982D55F04100FC23DF /* RxBlocking */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FC6CF9972D55F04100FC23DF /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxBlocking;
-		};
-		FC6CF99A2D55F04100FC23DF /* RxCocoa */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FC6CF9972D55F04100FC23DF /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxCocoa;
-		};
-		FC6CF99C2D55F04100FC23DF /* RxRelay */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FC6CF9972D55F04100FC23DF /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxRelay;
-		};
 		FCA7A4A02CF5CAB50028858E /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = FCA7A49F2CF5CAB50028858E /* XCRemoteSwiftPackageReference "SnapKit" */;

@@ -8,14 +8,12 @@
 import UIKit
 import MapKit
 import SnapKit
-import RxSwift
-import RxCocoa
 
 final class BusStopsView: UIView {
     static let name = "BusStopsView"
     
     private let viewModel: BusStopsViewModel
-    private let disposeBag = DisposeBag()
+    private var loadStopsTask: Task<Void, Never>?
     
     private let originDestinView = SwapperView()
     private let separator = UIView.plain(bgColor: .separator)
@@ -87,34 +85,27 @@ final class BusStopsView: UIView {
     }
     
     private func setBinding() {
-        viewModel.reloadDataRelay.asSignal()
-            .emit(onNext: { [weak self] in
-                guard let self else { return }
-                self.tableView.reloadData()
-            }).disposed(by: disposeBag)
-        
-        viewModel.reloadRowRelay.asSignal()
-            .emit(onNext: { [weak self] indexPath in
-                guard let self else { return }
-                self.tableView.reloadRows(at: [indexPath], with: .automatic)
-            }).disposed(by: disposeBag)
-        
-        originDestinView.swapBtn.rx.tap.asSignal()
-            .emit(onNext: { [weak self] in
-                guard let self else { return }
-                self.viewModel.switchDirection()
-                self.originDestinView.swap()
-                self.getBusStops()
-            }).disposed(by: disposeBag)
+        originDestinView.swapBtn.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            self.viewModel.switchDirection()
+            self.originDestinView.swap()
+            self.getBusStops()
+        }, for: .touchUpInside)
     }
     
     private func getBusStops() {
-        Task {
-            if let routeNo = viewModel.route.routeNo {
-                await viewModel.getBusStops(no: routeNo)
-                drawPins()
-            }
+        loadStopsTask?.cancel()
+        loadStopsTask = Task {
+            guard let routeNo = viewModel.route.routeNo else { return }
+            let updated = await viewModel.getBusStops(no: routeNo)
+            guard !Task.isCancelled, updated else { return }
+            tableView.reloadData()
+            drawPins()
         }
+    }
+    
+    deinit {
+        loadStopsTask?.cancel()
     }
     
     private func drawPins() {
@@ -175,7 +166,10 @@ extension BusStopsView: UITableViewDelegate, UITableViewDataSource {
         let busStop = viewModel.busStops[row]
         if busStop.isExpanded {
             Task {
-                await viewModel.getEta(index: indexPath.row, stopID: busStop.id, routeNo: busStop.routeNo)
+                let updated = await viewModel.getEta(index: indexPath.row, stopID: busStop.id, routeNo: busStop.routeNo)
+                if updated, indexPath.row < viewModel.busStops.count {
+                    tableView.reloadRows(at: [indexPath], with: .automatic)
+                }
             }
         } else {
             tableView.reloadRows(at: [indexPath], with: .automatic)

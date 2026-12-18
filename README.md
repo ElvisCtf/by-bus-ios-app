@@ -42,5 +42,4 @@ By Bus can display the estimated time of arrival (ETA) of all Citybus routes
 
 ## Dependencies
 The Swift Package Manager (SwiftPM) is used for managing dependencies.
-- [RxSwift](https://github.com/ReactiveX/RxSwift)
 - [SnapKit](https://github.com/SnapKit/SnapKit)

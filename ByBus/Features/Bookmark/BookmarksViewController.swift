@@ -14,7 +14,9 @@ class BookmarksViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         Task {
-            await viewModel.getBookmarks()
+            if await viewModel.getBookmarks() {
+                bookmarkView.reloadData()
+            }
         }
     }
     
