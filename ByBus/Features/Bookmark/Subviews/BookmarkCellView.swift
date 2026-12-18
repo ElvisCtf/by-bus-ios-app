@@ -51,30 +51,30 @@ final class BookmarkCellView: RouteCellView {
         rightLblVstack.addSubviews([lblHstack1, lblHstack2, lblHstack3])
         
         rootView.snp.makeConstraints {
-            $0.top.left.right.equalToSuperview().inset(8)
+            $0.top.leading.trailing.equalToSuperview().inset(8)
             $0.bottom.equalToSuperview()
         }
         
         leftLblVstack.snp.makeConstraints {
-            $0.left.equalToSuperview().inset(12)
+            $0.leading.equalToSuperview().inset(12)
             $0.centerY.equalTo(rightLblVstack.snp.centerY)
             $0.width.equalToSuperview().multipliedBy(0.15)
         }
         
         rightLblVstack.snp.makeConstraints {
-            $0.left.equalTo(leftLblVstack.snp.right).offset(18)
-            $0.top.right.equalToSuperview().inset(12)
+            $0.leading.equalTo(leftLblVstack.snp.trailing).offset(18)
+            $0.top.trailing.equalToSuperview().inset(12)
         }
         
         separator.snp.makeConstraints {
             $0.top.equalTo(rightLblVstack.snp.bottom).offset(12)
-            $0.left.right.equalToSuperview()
+            $0.leading.trailing.equalToSuperview()
             $0.height.equalTo(1)
         }
         
         etaView.snp.makeConstraints {
             $0.top.equalTo(separator.snp.bottom)
-            $0.left.bottom.right.equalToSuperview()
+            $0.leading.bottom.trailing.equalToSuperview()
         }
         
         fromLbl.snp.makeConstraints {

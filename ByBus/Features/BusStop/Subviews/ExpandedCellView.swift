@@ -44,18 +44,18 @@ final class ExpandedCellView: UITableViewCell {
         
         rootView.snp.makeConstraints {
             $0.top.bottom.equalToSuperview()
-            $0.left.right.equalToSuperview().inset(8)
+            $0.leading.trailing.equalToSuperview().inset(8)
         }
         
         arrivalTimeLbl.snp.makeConstraints {
             $0.top.bottom.equalToSuperview()
-            $0.left.equalToSuperview().inset(16)
+            $0.leading.equalToSuperview().inset(16)
         }
         
         bookmarkBtn.snp.makeConstraints {
             $0.centerY.equalTo(arrivalTimeLbl.snp.centerY)
-            $0.left.equalTo(arrivalTimeLbl.snp.right).offset(8)
-            $0.right.equalToSuperview().inset(16)
+            $0.leading.equalTo(arrivalTimeLbl.snp.trailing).offset(8)
+            $0.trailing.equalToSuperview().inset(16)
             $0.size.equalTo(24)
         }
     }

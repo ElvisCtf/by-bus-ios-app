@@ -31,13 +31,14 @@ final class TabBarController: UITabBarController {
         viewController: SettingViewController()
     )
     
-    override func viewDidLoad() {
-        self.viewControllers = [routeTab, bookmarkTab, settingTab]
-    }
-    
     init(routes: [Route]) {
         self.routes = routes
         super.init(nibName: nil, bundle: nil)
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.viewControllers = [routeTab, bookmarkTab, settingTab]
     }
     
     required init?(coder: NSCoder) {

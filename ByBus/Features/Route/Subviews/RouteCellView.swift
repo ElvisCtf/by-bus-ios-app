@@ -55,19 +55,19 @@ class RouteCellView: UITableViewCell {
         rightLblVstack.addSubviews([lblHstack1, lblHstack2])
         
         rootView.snp.makeConstraints {
-            $0.top.left.right.equalToSuperview().inset(8)
+            $0.top.leading.trailing.equalToSuperview().inset(8)
             $0.bottom.equalToSuperview()
         }
         
         leftLblVstack.snp.makeConstraints {
-            $0.left.equalToSuperview().inset(12)
+            $0.leading.equalToSuperview().inset(12)
             $0.centerY.equalTo(rightLblVstack.snp.centerY)
             $0.width.equalToSuperview().multipliedBy(0.15)
         }
         
         rightLblVstack.snp.makeConstraints {
-            $0.left.equalTo(leftLblVstack.snp.right).offset(18)
-            $0.top.bottom.right.equalToSuperview().inset(12)
+            $0.leading.equalTo(leftLblVstack.snp.trailing).offset(18)
+            $0.top.bottom.trailing.equalToSuperview().inset(12)
         }
         
         toLbl.snp.makeConstraints {

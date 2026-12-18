@@ -29,13 +29,13 @@ final class EtaView: UIView {
         
         arrivalTimeLbl.snp.makeConstraints {
             $0.top.bottom.equalToSuperview().inset(0)
-            $0.left.equalToSuperview().inset(16)
+            $0.leading.equalToSuperview().inset(16)
         }
         
         bookmarkBtn.snp.makeConstraints {
             $0.centerY.equalTo(arrivalTimeLbl.snp.centerY)
-            $0.left.equalTo(arrivalTimeLbl.snp.right).offset(8)
-            $0.right.equalToSuperview().inset(16)
+            $0.leading.equalTo(arrivalTimeLbl.snp.trailing).offset(8)
+            $0.trailing.equalToSuperview().inset(16)
             $0.size.equalTo(24)
         }
     }

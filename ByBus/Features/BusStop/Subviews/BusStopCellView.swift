@@ -42,24 +42,24 @@ final class BusStopCellView: UITableViewCell {
         rootView.addSubview(etaView)
         
         rootView.snp.makeConstraints {
-            $0.top.left.right.equalToSuperview().inset(8)
+            $0.top.leading.trailing.equalToSuperview().inset(8)
             $0.bottom.equalToSuperview()
         }
         
         nameLbl.snp.makeConstraints {
             $0.top.equalToSuperview().inset(8)
-            $0.left.right.equalToSuperview().inset(16)
+            $0.leading.trailing.equalToSuperview().inset(16)
         }
         
         separator.snp.makeConstraints {
             $0.top.equalTo(nameLbl.snp.bottom).offset(8)
-            $0.left.right.equalToSuperview()
+            $0.leading.trailing.equalToSuperview()
             $0.height.equalTo(1)
         }
         
         etaView.snp.makeConstraints {
             $0.top.equalTo(separator.snp.bottom)
-            $0.left.bottom.right.equalToSuperview()
+            $0.leading.bottom.trailing.equalToSuperview()
         }
     }
     

@@ -64,26 +64,25 @@ final class BusStopsView: UIView {
         addSubview(tableView)
         
         originDestinView.snp.makeConstraints {
-            $0.top.equalTo(safeAreaLayoutGuide.snp.top).offset(8)
-            $0.left.right.equalToSuperview().inset(16)
+            $0.top.equalTo(safeAreaLayoutGuide).offset(8)
+            $0.leading.trailing.equalTo(safeAreaLayoutGuide).inset(16)
         }
         
         separator.snp.makeConstraints {
             $0.top.equalTo(originDestinView.snp.bottom).offset(16)
-            $0.left.right.equalToSuperview()
+            $0.leading.trailing.equalTo(safeAreaLayoutGuide)
             $0.height.equalTo(1)
         }
         
         mapView.snp.makeConstraints {
             $0.top.equalTo(separator.snp.bottom)
-            $0.left.right.equalToSuperview()
+            $0.leading.trailing.equalTo(safeAreaLayoutGuide)
             $0.height.equalTo(originDestinView.snp.height).multipliedBy(3.5)
         }
         
         tableView.snp.makeConstraints {
             $0.top.equalTo(mapView.snp.bottom)
-            $0.left.right.equalToSuperview()
-            $0.bottom.equalTo(safeAreaLayoutGuide.snp.bottom)
+            $0.leading.bottom.trailing.equalTo(safeAreaLayoutGuide)
         }
     }
     

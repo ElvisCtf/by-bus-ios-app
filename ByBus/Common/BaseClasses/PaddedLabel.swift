@@ -41,9 +41,9 @@ final class PaddedLabel: UIView {
         
         label.snp.makeConstraints {
             $0.top.equalToSuperview().inset(padding.top)
-            $0.left.equalToSuperview().inset(padding.left)
+            $0.leading.equalToSuperview().inset(padding.left)
             $0.bottom.equalToSuperview().inset(padding.bottom)
-            $0.right.equalToSuperview().inset(padding.right)
+            $0.trailing.equalToSuperview().inset(padding.right)
         }
     }
     

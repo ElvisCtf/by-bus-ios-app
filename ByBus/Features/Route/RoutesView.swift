@@ -51,8 +51,7 @@ final class RoutesView: UIView {
     private func setLayout() {
         addSubview(tableView)
         tableView.snp.makeConstraints {
-            $0.top.bottom.equalTo(self.safeAreaLayoutGuide)
-            $0.left.right.equalToSuperview()
+            $0.edges.equalTo(safeAreaLayoutGuide)
         }
     }
     

@@ -51,24 +51,24 @@ final class SwapperView: UIView {
         }
         
         iconVstack.snp.makeConstraints {
-            $0.left.equalToSuperview()
+            $0.leading.equalToSuperview()
             $0.top.bottom.equalToSuperview().inset(8)
         }
         
         originLbl.snp.makeConstraints {
-            $0.left.equalTo(iconVstack.snp.right).offset(8)
+            $0.leading.equalTo(iconVstack.snp.trailing).offset(8)
             $0.centerY.equalTo(originIcon.snp.centerY)
         }
         
         destinLbl.snp.makeConstraints {
-            $0.left.equalTo(iconVstack.snp.right).offset(8)
+            $0.leading.equalTo(iconVstack.snp.trailing).offset(8)
             $0.centerY.equalTo(destinIcon.snp.centerY)
             $0.width.equalTo(originLbl.snp.width)
         }
         
         swapBtn.snp.makeConstraints {
-            $0.left.equalTo(originLbl.snp.right).offset(16)
-            $0.right.equalToSuperview()
+            $0.leading.equalTo(originLbl.snp.trailing).offset(16)
+            $0.trailing.equalToSuperview()
             $0.centerY.equalTo(dotIcon.snp.centerY)
             $0.size.equalTo(24)
         }

@@ -28,14 +28,14 @@ extension UILabel {
         view.addSubview(lbl)
         
         img.snp.makeConstraints {
-            $0.left.top.bottom.equalToSuperview()
+            $0.leading.top.bottom.equalToSuperview()
             $0.size.equalTo(imgSize)
         }
         
         lbl.snp.makeConstraints {
             $0.centerY.equalTo(img.snp.centerY)
-            $0.left.equalTo(img.snp.right).offset(spacing)
-            $0.right.equalToSuperview()
+            $0.leading.equalTo(img.snp.trailing).offset(spacing)
+            $0.trailing.equalToSuperview()
         }
         
         return view
