@@ -8,8 +8,19 @@
 import UIKit
 
 extension UINavigationController {
-    convenience init(title: String, defaultImage: String, selectedImage: String, viewController: UIViewController) {
+    convenience init(
+        title: String,
+        defaultImage: String,
+        selectedImage: String,
+        prefersLargeTitles: Bool = true,
+        viewController: UIViewController
+    ) {
         self.init(rootViewController: viewController)
-        self.tabBarItem = UITabBarItem(title: title, image: UIImage(systemName: defaultImage), selectedImage: UIImage(systemName: selectedImage))
+        navigationBar.prefersLargeTitles = prefersLargeTitles
+        tabBarItem = UITabBarItem(
+            title: title,
+            image: UIImage(systemName: defaultImage),
+            selectedImage: UIImage(systemName: selectedImage)
+        )
     }
 }

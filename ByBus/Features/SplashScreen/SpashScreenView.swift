@@ -20,7 +20,8 @@ final class SplashScreenView: UIView {
     
     private func setUI() {
         backgroundColor = .systemBackground
-        spinner.color = .systemOrange
+        logo.contentMode = .scaleAspectFit
+        spinner.color = DesignTokens.Color.accent
     }
     
     private func setLayout() {
@@ -40,6 +41,11 @@ final class SplashScreenView: UIView {
         spinner.startAnimating()
     }
     
+    func startSpinner() {
+        logo.isHidden = false
+        spinner.startAnimating()
+    }
+
     func stopSpinner() {
         spinner.stopAnimating()
     }

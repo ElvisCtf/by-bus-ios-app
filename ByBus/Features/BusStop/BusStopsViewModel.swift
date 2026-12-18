@@ -93,14 +93,20 @@ extension BusStopsViewModel {
     
     @discardableResult
     func getEta(index: Int, stopID: String, routeNo: String) async -> Bool {
+        guard self.busStops.indices.contains(index) else { return false }
         let result = await apiService.getEta(stopID: stopID, routeNo: routeNo)
+        guard self.busStops.indices.contains(index), self.busStops[index].isExpanded else { return false }
         switch result {
         case .success(let data):
-            guard let etas = data.etas, self.busStops.indices.contains(index) else { return false }
-            self.busStops[index].etas = etas.map { $0.time?.hhmm() ?? "" }
+            let now = Date()
+            let items = (data.etas ?? [])
+                .compactMap { $0.time }
+                .map { EtaDisplayItem(date: $0, now: now) }
+            self.busStops[index].etaState = items.isEmpty ? .empty : .loaded(items)
             return true
-        case .failure(_):
-            return false
+        case .failure:
+            self.busStops[index].etaState = .empty
+            return true
         }
     }
 }

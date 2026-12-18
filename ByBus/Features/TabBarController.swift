@@ -8,39 +8,39 @@
 import UIKit
 
 final class TabBarController: UITabBarController {
-    private var routes: [Route]
-    
+    private let routes: [Route]
+
     private lazy var routeTab = UINavigationController(
         title: String(localized: "route"),
-        defaultImage: "bus",
+        defaultImage: "bus.fill",
         selectedImage: "bus.fill",
         viewController: RoutesViewController(routes: routes)
     )
-    
+
     private lazy var bookmarkTab = UINavigationController(
         title: String(localized: "bookmark"),
-        defaultImage: "bookmark",
+        defaultImage: "bookmark.fill",
         selectedImage: "bookmark.fill",
         viewController: BookmarksViewController()
     )
-    
+
     private lazy var settingTab = UINavigationController(
         title: String(localized: "setting"),
-        defaultImage: "gearshape",
+        defaultImage: "gearshape.fill",
         selectedImage: "gearshape.fill",
         viewController: SettingViewController()
     )
-    
-    init(routes: [Route]) {
+
+    init(routes: [Route] = []) {
         self.routes = routes
         super.init(nibName: nil, bundle: nil)
     }
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.viewControllers = [routeTab, bookmarkTab, settingTab]
+        viewControllers = [routeTab, bookmarkTab, settingTab]
     }
-    
+
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }

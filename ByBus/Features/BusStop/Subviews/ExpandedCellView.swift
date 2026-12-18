@@ -67,12 +67,13 @@ final class ExpandedCellView: UITableViewCell {
     
     func setText(with busStop: BusStop) {
         self.busStop = busStop
-        arrivalTimeLbl.text = busStop.arrivalTime
         bookmarkBtn.isSelected = busStop.isSaved
-        
-        if busStop.arrivalTime != "" && busStop.isExpanded {
+
+        if case .loaded(let items) = busStop.etaState, !items.isEmpty, busStop.isExpanded {
+            arrivalTimeLbl.text = items.map(\.clockText).joined(separator: "\n\n")
             bookmarkBtn.isHidden = false
         } else {
+            arrivalTimeLbl.text = ""
             bookmarkBtn.isHidden = true
         }
     }

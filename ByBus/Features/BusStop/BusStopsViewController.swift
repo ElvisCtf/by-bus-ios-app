@@ -23,7 +23,11 @@ class BusStopsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = route.routeNo
+        navigationItem.largeTitleDisplayMode = .never
+        title = [route.company?.name, route.routeNo]
+            .compactMap { $0 }
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
     }
     
     required init?(coder: NSCoder) {
