@@ -20,6 +20,6 @@
 		</dict>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We need your location to show it on the map.</string>
+	<string>ByBus uses your location to show nearby bus stops on the map.</string>
 </dict>
 </plist>

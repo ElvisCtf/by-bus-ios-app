@@ -38,10 +38,10 @@ final class SplashScreen: UIViewController {
     private func showErrorState() {
         var config = UIContentUnavailableConfiguration.empty()
         config.image = UIImage(systemName: "wifi.slash")
-        config.text = String(localized: "routes_error_title")
-        config.secondaryText = String(localized: "routes_error_message")
+        config.text = .l10n("routes_error_title")
+        config.secondaryText = .l10n("routes_error_message")
         var buttonConfig = UIButton.Configuration.filled()
-        buttonConfig.title = String(localized: "retry")
+        buttonConfig.title = .l10n("retry")
         config.button = buttonConfig
         config.buttonProperties.primaryAction = UIAction { [weak self] _ in
             self?.loadRoutes()

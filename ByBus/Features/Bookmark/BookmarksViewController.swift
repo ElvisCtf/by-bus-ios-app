@@ -30,7 +30,7 @@ class BookmarksViewController: UIViewController {
     }
     
     func setUI() {
-        title = String(localized: "bookmark")
+        title = .l10n("bookmark")
         navigationItem.largeTitleDisplayMode = .always
     }
 }

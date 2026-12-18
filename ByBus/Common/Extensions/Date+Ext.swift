@@ -22,8 +22,8 @@ extension Date {
     func etaRelativeText(from now: Date = Date()) -> String {
         let minutes = Int(ceil(timeIntervalSince(now) / 60.0))
         if minutes <= 1 {
-            return String(localized: "eta_arriving")
+            return .l10n("eta_arriving")
         }
-        return String(format: String(localized: "eta_min"), minutes)
+        return String(format: .l10n("eta_min"), minutes)
     }
 }

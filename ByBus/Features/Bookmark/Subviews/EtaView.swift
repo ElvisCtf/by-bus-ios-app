@@ -122,21 +122,21 @@ final class EtaView: UIView {
         case .loading:
             etaStack.isHidden = true
             statusStack.isHidden = false
-            statusLabel.text = String(localized: "eta_loading")
+            statusLabel.text = .l10n("eta_loading")
             spinner.startAnimating()
 
         case .empty:
             spinner.stopAnimating()
             etaStack.isHidden = true
             statusStack.isHidden = false
-            statusLabel.text = String(localized: "eta_empty")
+            statusLabel.text = .l10n("eta_empty")
 
         case .loaded(let items):
             spinner.stopAnimating()
             if items.isEmpty {
                 etaStack.isHidden = true
                 statusStack.isHidden = false
-                statusLabel.text = String(localized: "eta_empty")
+                statusLabel.text = .l10n("eta_empty")
                 return
             }
             statusStack.isHidden = true
@@ -149,8 +149,8 @@ final class EtaView: UIView {
 
     func updateBookmarkAccessibility(isSaved: Bool) {
         bookmarkBtn.accessibilityLabel = isSaved
-            ? String(localized: "a11y_bookmark_remove")
-            : String(localized: "a11y_bookmark_add")
+            ? .l10n("a11y_bookmark_remove")
+            : .l10n("a11y_bookmark_add")
     }
 
     private func makeEtaRow(item: EtaDisplayItem, isPrimary: Bool) -> UIView {

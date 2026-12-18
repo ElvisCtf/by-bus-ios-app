@@ -1,0 +1,41 @@
+{
+  "sourceLanguage" : "zh-HK",
+  "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ByBus"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ByBus uses your location to show nearby bus stops on the map."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ByBus 需要使用您的位置，以便在地图上显示附近的巴士站。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ByBus 需要使用你的位置，以在地圖上顯示附近的巴士站。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -62,7 +62,7 @@ enum Company: String, Codable {
     var name: String {
         switch self {
         case .ctb:
-            return String(localized: "citybus")
+            return .l10n("citybus")
         }
     }
 }
@@ -73,14 +73,13 @@ struct TcEnSc: Codable, Equatable {
     let sc: String
     
     var value: String {
-        let locale = Locale.current.identifier
-        if locale.hasPrefix("zh-Hant") {
+        switch LanguageManager.shared.current {
+        case .traditionalChinese:
             return tc
-        } else if locale.hasPrefix("en") {
-            return en
-        } else if locale.hasPrefix("zh-Hans") {
+        case .simplifiedChinese:
             return sc
+        case .english:
+            return en
         }
-        return tc
     }
 }

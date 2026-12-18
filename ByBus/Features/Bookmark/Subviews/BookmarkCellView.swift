@@ -115,7 +115,7 @@ final class BookmarkCellView: UITableViewCell {
 
         routePlate.configure(routeNo: bookmark.routeNo, company: company)
         stopLbl.text = stopName
-        directionLbl.text = "\(String(localized: "to")) \(destination)"
+        directionLbl.text = "\(String.l10n("to")) \(destination)"
 
         etaView.configure(state: isExpanded ? etaState : .idle, isSaved: true, showsBookmarkButton: false)
         separator.isHidden = !isExpanded
@@ -123,7 +123,7 @@ final class BookmarkCellView: UITableViewCell {
         let targetTransform: CGAffineTransform = isExpanded ? CGAffineTransform(rotationAngle: .pi) : .identity
         chevronView.transform = targetTransform
 
-        accessibilityLabel = "\(company) \(bookmark.routeNo), \(stopName), \(String(localized: "to")) \(destination)"
+        accessibilityLabel = "\(company) \(bookmark.routeNo), \(stopName), \(String.l10n("to")) \(destination)"
     }
 
     required init?(coder: NSCoder) {

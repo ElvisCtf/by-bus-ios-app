@@ -29,7 +29,7 @@ final class RoutesViewController: UIViewController {
     }
 
     private func setUI() {
-        title = String(localized: "route")
+        title = .l10n("route")
         navigationItem.largeTitleDisplayMode = .always
         definesPresentationContext = true
         navigationItem.hidesSearchBarWhenScrolling = false

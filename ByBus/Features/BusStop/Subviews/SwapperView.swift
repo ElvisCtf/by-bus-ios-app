@@ -57,7 +57,7 @@ final class SwapperView: UIView {
         originDot.layer.borderColor = DesignTokens.Color.originNode.resolvedColor(with: traitCollection).cgColor
         originDot.layer.cornerRadius = 4.5
 
-        swapBtn.accessibilityLabel = String(localized: "a11y_swap_direction")
+        swapBtn.accessibilityLabel = .l10n("a11y_swap_direction")
     }
 
     private func setLayout() {
@@ -122,8 +122,8 @@ final class SwapperView: UIView {
     func setText(origin: String?, destin: String?) {
         originLbl.text = origin
         destinLbl.text = destin
-        originLbl.accessibilityLabel = "\(String(localized: "from")) \(origin ?? "")"
-        destinLbl.accessibilityLabel = "\(String(localized: "to")) \(destin ?? "")"
+        originLbl.accessibilityLabel = "\(String.l10n("from")) \(origin ?? "")"
+        destinLbl.accessibilityLabel = "\(String.l10n("to")) \(destin ?? "")"
     }
 
     func swap() {

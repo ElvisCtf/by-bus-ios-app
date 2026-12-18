@@ -38,7 +38,7 @@ final class RoutesView: UIView {
         controller.searchBar.keyboardType = .asciiCapable
         controller.searchResultsUpdater = self
         controller.obscuresBackgroundDuringPresentation = false
-        controller.searchBar.placeholder = String(localized: "routes_search_placeholder")
+        controller.searchBar.placeholder = .l10n("routes_search_placeholder")
         return controller
     }()
 
@@ -93,10 +93,10 @@ final class RoutesView: UIView {
         if hasError {
             var config = UIContentUnavailableConfiguration.empty()
             config.image = UIImage(systemName: "wifi.slash")
-            config.text = String(localized: "routes_error_title")
-            config.secondaryText = String(localized: "routes_error_message")
+            config.text = .l10n("routes_error_title")
+            config.secondaryText = .l10n("routes_error_message")
             var buttonConfig = UIButton.Configuration.filled()
-            buttonConfig.title = String(localized: "retry")
+            buttonConfig.title = .l10n("retry")
             config.button = buttonConfig
             config.buttonProperties.primaryAction = UIAction { [weak self] _ in
                 self?.loadRoutes()

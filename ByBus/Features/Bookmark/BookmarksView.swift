@@ -13,7 +13,7 @@ final class BookmarksView: UIView {
     private let viewModel: BookmarksViewModel
     private weak var viewController: UIViewController?
 
-    private lazy var editBtn = UIBarButtonItem(title: String(localized: "edit"), style: .plain, target: self, action: #selector(editBookmark))
+    private lazy var editBtn = UIBarButtonItem(title: .l10n("edit"), style: .plain, target: self, action: #selector(editBookmark))
 
     private lazy var tableView: UITableView = {
         let tv = UITableView.plain(id: "\(Self.name)_table", backgroundColor: DesignTokens.Color.surfaceGrouped)
@@ -45,7 +45,7 @@ final class BookmarksView: UIView {
 
     private func setEditing(_ editing: Bool, animated: Bool) {
         tableView.setEditing(editing, animated: animated)
-        editBtn.title = editing ? String(localized: "done") : String(localized: "edit")
+        editBtn.title = editing ? .l10n("done") : .l10n("edit")
         if #available(iOS 26.0, *) {
             editBtn.style = editing ? .prominent : .plain
         } else {
@@ -63,8 +63,8 @@ final class BookmarksView: UIView {
         if isEmpty {
             var config = UIContentUnavailableConfiguration.empty()
             config.image = UIImage(systemName: "bookmark")
-            config.text = String(localized: "bookmarks_empty_title")
-            config.secondaryText = String(localized: "bookmarks_empty_message")
+            config.text = .l10n("bookmarks_empty_title")
+            config.secondaryText = .l10n("bookmarks_empty_message")
             tableView.backgroundView = UIContentUnavailableView(configuration: config)
         } else {
             tableView.backgroundView = nil

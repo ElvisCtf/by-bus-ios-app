@@ -140,7 +140,7 @@ final class RouteCellView: UITableViewCell {
         originLbl.text = origin
         destinLbl.text = destin
 
-        accessibilityLabel = "\(company) \(routeNo), \(String(localized: "from")) \(origin), \(String(localized: "to")) \(destin)"
+        accessibilityLabel = "\(company) \(routeNo), \(String.l10n("from")) \(origin), \(String.l10n("to")) \(destin)"
     }
 
     required init?(coder: NSCoder) {
