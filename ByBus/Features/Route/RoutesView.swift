@@ -89,6 +89,7 @@ extension RoutesView: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let busStopVC = BusStopsViewController(route: viewModel.displayRoutes[indexPath.row])
+        busStopVC.hidesBottomBarWhenPushed = true
         parentVC?.navigationController?.pushViewController(busStopVC, animated: true)
     }
 }
