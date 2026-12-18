@@ -18,6 +18,10 @@ class BookmarksViewController: UIViewController {
         }
     }
     
+    override func loadView() {
+        view = bookmarkView
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setUI()
@@ -25,6 +29,5 @@ class BookmarksViewController: UIViewController {
     
     func setUI() {
         title = String(localized: "bookmark")
-        view = bookmarkView
     }
 }

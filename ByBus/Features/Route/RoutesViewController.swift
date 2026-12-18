@@ -16,6 +16,10 @@ class RoutesViewController: UIViewController {
         super.init(nibName: nil, bundle: nil)
     }
     
+    override func loadView() {
+        view = routesView
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setUI()
@@ -23,7 +27,6 @@ class RoutesViewController: UIViewController {
     
     func setUI() {
         title = String(localized: "route")
-        view = routesView
         definesPresentationContext = true
         navigationItem.hidesSearchBarWhenScrolling = false
     }

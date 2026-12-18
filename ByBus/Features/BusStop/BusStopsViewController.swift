@@ -10,8 +10,12 @@ import UIKit
 class BusStopsViewController: UIViewController {
     private lazy var busStopView = BusStopsView(with: viewModel)
     private lazy var viewModel = BusStopsViewModel(with: route)
-    
     private var route: Route
+    
+    init(route: Route) {
+        self.route = route
+        super.init(nibName: nil, bundle: nil)
+    }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -23,19 +27,13 @@ class BusStopsViewController: UIViewController {
         self.tabBarController?.tabBar.isHidden = false
     }
     
-    init(route: Route) {
-        self.route = route
-        super.init(nibName: nil, bundle: nil)
+    override func loadView() {
+        view = busStopView
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         title = route.routeNo
-        setUI()
-    }
-    
-    private func setUI() {
-        view = busStopView
     }
     
     required init?(coder: NSCoder) {
