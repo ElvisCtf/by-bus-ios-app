@@ -52,7 +52,7 @@ final class BookmarkCellView: RouteCellView {
         
         rootView.snp.makeConstraints {
             $0.top.leading.trailing.equalToSuperview().inset(8)
-            $0.bottom.equalToSuperview()
+            $0.bottom.equalToSuperview().priority(999)
         }
         
         leftLblVstack.snp.makeConstraints {
