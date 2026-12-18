@@ -54,3 +54,6 @@ fastlane/test_output
 *.pem
 *.p12
 *.mobileprovision
+
+# Agent skills
+.agents/
